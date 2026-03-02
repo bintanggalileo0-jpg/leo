@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Untuk Cewek Tercantik ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins',sans-serif;
+}
+
+body{
+  height:100vh;
+  overflow:hidden;
+  background:linear-gradient(135deg,#ff9ecf,#ffc3e6,#ffd6f5);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  color:white;
+}
+
+/* CARD */
+.card{
+  backdrop-filter:blur(20px);
+  background:rgba(255,255,255,0.2);
+  padding:35px;
+  border-radius:25px;
+  box-shadow:0 10px 40px rgba(0,0,0,0.25);
+  max-width:380px;
+  animation:fadeIn 2s ease-in-out;
+}
+
+/* FOTO */
+.photo-frame{
+  width:150px;
+  height:150px;
+  margin:0 auto 15px;
+  border-radius:50%;
+  padding:6px;
+  background:linear-gradient(45deg,#ff4da6,#ffffff);
+  box-shadow:0 0 25px rgba(255,77,166,0.9);
+  transition:0.4s;
+}
+
+.photo-frame:hover{
+  transform:scale(1.08);
+}
+
+.photo-frame img{
+  width:100%;
+  height:100%;
+  border-radius:50%;
+  object-fit:cover;
+}
+
+h1{
+  font-size:22px;
+  margin-bottom:8px;
+}
+
+p{
+  font-size:14px;
+  margin:8px 0;
+}
+
+#countdown{
+  font-weight:bold;
+  margin-top:10px;
+}
+
+button{
+  margin-top:15px;
+  padding:10px 20px;
+  border:none;
+  border-radius:30px;
+  background:white;
+  color:#ff4da6;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+button:hover{
+  background:#ff4da6;
+  color:white;
+}
+
+.hidden{
+  display:none;
+  margin-top:10px;
+  font-size:14px;
+}
+
+/* Animasi jatuh */
+.fall{
+  position:absolute;
+  top:-50px;
+  font-size:20px;
+  animation:fall linear infinite;
+}
+
+@keyframes fall{
+  to{ transform:translateY(110vh); }
+}
+
+@keyframes fadeIn{
+  from{ opacity:0; transform:translateY(20px);}
+  to{ opacity:1; transform:translateY(0);}
+}
+</style>
+</head>
+
+<body>
+    <script>
+document.body.addEventListener("click", function(){
+  document.querySelector("audio").play();});
+</script>
+
+<!-- LAGU W.H.U.T -->
+<audio autoplay loop>
+  <source src="W.H.U.T.mp3" type="audio/mpeg">
+</audio>
+
+<div class="card">
+
+  <!-- FOTO DIA -->
+  <div class="photo-frame">
+    <img src="foto.jpeg" alt="Foto Kamu">
+  </div>
+
+  <h1>Hai Cantikku 💖</h1>
+  <p>Kamu itu alasan aku senyum tiap hari.</p>
+  <p>Kalau dunia jahat sama kamu, sini aku peluk 🥺</p>
+
+  <div id="countdown"></div>
+
+  <button onclick="showLove()">Klik kalau kamu sayang aku 😳</button>
+
+  <div class="hidden" id="loveMessage">
+    Aku sayang banget sama kamu ❤️  
+    Jangan pernah pergi yaa…  
+    Aku bucin kamu selamanya 😚
+  </div>
+
+</div>
+
+<script>
+// Tanggal ketemu (ubah sesuai tanggal kalian)
+const startDate = new Date("2025-12-03 00:00:00").getTime();
+
+setInterval(function(){
+  const now = new Date().getTime();
+  const distance = now - startDate;
+
+  const days = Math.floor(distance/(1000*60*60*24));
+  const hours = Math.floor((distance%(1000*60*60*24))/(1000*60*60));
+  const minutes = Math.floor((distance%(1000*60*60))/(1000*60));
+  const seconds = Math.floor((distance%(1000*60))/1000);
+
+  document.getElementById("countdown").innerHTML =
+    "Kita sudah bersama 💕<br>" +
+    days+" Hari "+hours+" Jam "+
+    minutes+" Menit "+seconds+" Detik";
+},1000);
+
+function showLove(){
+  document.getElementById("loveMessage").style.display="block";
+}
+
+// Animasi bunga & hati jatuh
+function createFall(){
+  const element=document.createElement("div");
+  element.classList.add("fall");
+  element.innerHTML=Math.random()>0.5?"💖":"🌸";
+  element.style.left=Math.random()*100+"vw";
+  element.style.animationDuration=(Math.random()*3+2)+"s";
+  element.style.fontSize=(Math.random()*20+15)+"px";
+  document.body.appendChild(element);
+
+  setTimeout(()=>{element.remove();},5000);
+}
+
+setInterval(createFall,300);
+</script>
+
+</body>
+</html>
